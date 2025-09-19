@@ -9,6 +9,15 @@ import axios from "axios";
 
 
 const typeDefs = `
+    type User {
+        id: ID!,
+        name: String,
+        username: String,
+        email: String,
+        phone: String,
+        website: String,
+    }
+
     type Todo {
         id: ID!,
         title: String,
@@ -17,6 +26,7 @@ const typeDefs = `
 
     type Query {
         todos: [Todo]
+        users: [User]
     }
 `
 
@@ -26,6 +36,9 @@ const resolvers = {
   Query: {
     // yaha axios bata data lim
     todos: async() => (await axios.get(`https://jsonplaceholder.typicode.com/todos`)).data,
+
+    users: async() => (await axios.get(`https://jsonplaceholder.typicode.com/users`)).data,
+
   },
 
 };
