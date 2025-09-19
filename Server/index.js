@@ -27,6 +27,7 @@ const typeDefs = `
     type Query {
         todos: [Todo]
         users: [User]
+        getUser(id: ID!): User
     }
 `
 
@@ -38,6 +39,8 @@ const resolvers = {
     todos: async() => (await axios.get(`https://jsonplaceholder.typicode.com/todos`)).data,
 
     users: async() => (await axios.get(`https://jsonplaceholder.typicode.com/users`)).data,
+
+    getUser: async(parent, { id }) => (await axios.get(`https://jsonplaceholder.typicode.com/users/${id}`)).data
 
   },
 
