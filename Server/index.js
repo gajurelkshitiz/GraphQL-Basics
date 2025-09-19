@@ -3,37 +3,29 @@
 
 import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
+import axios from "axios";
+
 
 
 
 const typeDefs = `
-    type Book {
+    type Todo {
+        id: ID!,
         title: String,
-        author: String
+        completed: Boolean,
     }
 
     type Query {
-        books: [Book]
+        todos: [Todo]
     }
 `
 
-const books = [
-  {
-    title: 'The Awakening',
-    author: 'Kate Chopin',
-  },
-  {
-    title: 'City of Glass',
-    author: 'Paul Auster',
-  },
-];
 
 const resolvers = {
 
   Query: {
-
-    books: () => books,
-
+    // yaha axios bata data lim
+    todos: async() => (await axios.get(`https://jsonplaceholder.typicode.com/todos`)).data,
   },
 
 };
