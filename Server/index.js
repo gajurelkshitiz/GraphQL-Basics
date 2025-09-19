@@ -22,23 +22,28 @@ const typeDefs = `
         id: ID!,
         title: String,
         completed: Boolean,
+        user: User
     }
 
     type Query {
-        todos: [Todo]
-        users: [User]
+        getTodos: [Todo]
+        getAllUsers: [User]
         getUser(id: ID!): User
     }
 `
 
 
 const resolvers = {
+  Todo: {
+    user: async(todo) => (await axios.get(`https://jsonplaceholder.typicode.com/users/${todo.userId}`)).data
+    
+  },
 
   Query: {
     // yaha axios bata data lim
-    todos: async() => (await axios.get(`https://jsonplaceholder.typicode.com/todos`)).data,
+    getTodos: async() => (await axios.get(`https://jsonplaceholder.typicode.com/todos`)).data,
 
-    users: async() => (await axios.get(`https://jsonplaceholder.typicode.com/users`)).data,
+    getAllUsers: async() => (await axios.get(`https://jsonplaceholder.typicode.com/users`)).data,
 
     getUser: async(parent, { id }) => (await axios.get(`https://jsonplaceholder.typicode.com/users/${id}`)).data
 
